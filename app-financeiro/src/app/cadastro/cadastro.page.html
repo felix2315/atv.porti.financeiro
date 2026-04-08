@@ -1,0 +1,53 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>cadastro</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="login-container">
+    <div class="card">
+      <div class="titulo-header">
+        <h2>Cadastro cliente/fornecedor</h2>
+        <div class="conteudo">
+          <h3 class="acesso-titulo">Novo Cadastro</h3>
+          <ion-item>
+            <ion-label position="floating">Fornecedor / Cliente</ion-label>
+            <ion-select [(ngModel)]="tipo" (ionChange)="limparNomesEspecificos()">
+              <ion-select-option value="fornecedor">Fornecedor</ion-select-option>
+              <ion-select-option value="cliente">Cliente</ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          <ion-item *ngIf="tipo === 'fornecedor' || tipo === 'cliente'">
+            <ion-label position="floating">Nome</ion-label>
+            <ion-input placeholder="digite o nome completo" [(ngModel)]="nomeEspecifico">
+            </ion-input>
+          </ion-item>
+          <ion-item *ngIf="tipo === 'fornecedor' || tipo === 'cliente'">
+            <ion-label position="floating">Endereço</ion-label>
+            <ion-input placeholder="Digite o endereço" [(ngModel)]="endereco">
+            </ion-input>
+          </ion-item>
+          <ion-button class="botao-salvar" expand="block" (click)="salvar()">
+            <ion-label>Salvar Cadastro</ion-label>
+          </ion-button>
+          <div class="lista-cadastros" *ngIf="listaCadastros.length > 0">
+            <h3 class="titulo-lista">Cadastros Salvos</h3>
+
+            <div class="card-item" *ngFor="let item of listaCadastros; let i = index">
+              <div class="info">
+                <p class="tipo-badge">{{ item.tipo }}</p>
+                <p class="nome-texto"><strong>Nome:</strong> {{ item.nome }}</p>
+                <p class="endereco-texto"><strong>Endereço:</strong> {{ item.endereco }}</p>
+              </div>
+              <ion-button fill="clear" color="danger" (click)="excluir(i)">
+                <ion-icon name="trash-outline"></ion-icon>
+              </ion-button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

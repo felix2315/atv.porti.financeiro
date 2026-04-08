@@ -1,0 +1,51 @@
+<ion-content>
+  <div class="login-container">
+    <div class="card">
+      <div class="titulo-header">
+        <h2>Contas a Receber</h2>
+      </div>
+    </div>
+  </div>
+
+  <div class="conteudo">
+    <h3 class="acesso-titulo">Novas Contas a Receber</h3>
+    <ion-item lines="none" class="input-item">
+      <ion-label position="floating">Cliente</ion-label>
+      <ion-input placeholder="Digite o Nome do Cliente" [(ngModel)]="cliente"></ion-input>
+    </ion-item>
+    
+    <ion-item lines="none" class="input-item">
+      <ion-label position="floating">Vencimento</ion-label>
+      <ion-input type="date" [(ngModel)]="dataVencimento"></ion-input>
+    </ion-item>
+
+    <ion-item lines="none" class="input-item">
+      <ion-label position="floating">Pagamento</ion-label>
+      <ion-input type="date" [(ngModel)]="dataPagamento"></ion-input>
+    </ion-item>
+
+    <ion-item lines="none" class="input-item">
+      <ion-label position="floating">Valor</ion-label>
+      <ion-input type="number" placeholder="0.00" [(ngModel)]="valor"></ion-input>
+    </ion-item>
+
+    <ion-button class="botao-salvar" expand="block" (click)="salvar()">
+      <ion-label>Salvar Conta</ion-label>
+    </ion-button>
+
+    <div class="lista-receber" *ngIf="listapagar.length > 0">
+      <h3 class="titulo-lista">Listagem de Contas a Receber</h3>
+      
+      <div class="card-item" *ngFor="let item of listapagar; let i = index">
+        <div class="info">
+          <p><strong>Cliente:</strong> {{ item.cliente }}</p>
+          <p><strong>Valor:</strong> R$ {{ item.valor | number:'1.2-2' }}</p>
+          <p><strong>Vencimento:</strong> {{ item.dataVencimento | date: 'dd/MM/yyyy' }}</p>
+        </div>
+        <ion-button fill="clear" color="danger" (click)="excluir(i)">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+  </div>
+</ion-content>

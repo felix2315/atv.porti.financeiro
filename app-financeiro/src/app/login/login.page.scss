@@ -1,0 +1,40 @@
+
+ion-content.login-bg {
+  --background: #0f172a;
+}
+/* Remove espaçamentos padrão do Ionic */
+ion-content {
+  --padding-top: 0;
+  --padding-bottom: 0;
+}
+/* centraliza tudo */
+.container{
+  display: flex;
+  justify-content: center; /* centraliza horizontalmente */
+  align-items: center; /* centraliza verticalmente */
+  height: 100%; /* garante que o container ocupe toda a altura disponível */
+}
+.card {
+  background: #1e293b;
+  width: 100%;
+  max-width: 400px;
+  padding: 32px;
+  border-radius: 20px; /* bordas arredondadas */
+  box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3);
+}
+.titulo{
+  color: white;
+  text-align: center;
+  margin-bottom: 20px;
+}
+h3, p{
+  color: #cbd5f5;
+  text-align: center;
+}
+ion-item{
+  --background: transparent;
+  color: white;
+}
+ion-button{
+  margin-top: 20px;
+}

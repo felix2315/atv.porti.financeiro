@@ -1,0 +1,59 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  background-color: #000000; 
+}
+
+// Card azul escuro
+.card {
+  width: 90%;
+  max-width: 380px;
+  background-color: #1c2533; 
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+// Faixa superior preta
+.titulo-header {
+  background-color: #121212;
+  color: white;
+  padding: 15px 20px;
+  h2 { margin: 0; font-size: 18px; font-weight: bold; }
+}
+
+.conteudo {
+  padding: 30px 20px;
+  text-align: center;
+  color: white;
+}
+
+.acesso-titulo { font-size: 24px; margin-bottom: 5px; }
+.sub { color: #a0a0a0; font-size: 18px; margin: 0; }
+.desc { color: #808080; font-size: 14px; margin-bottom: 30px; }
+
+// Estilo dos Botões do Menu
+.btn-menu {
+  margin-bottom: 15px;
+  height: 55px;
+  font-weight: bold;
+  --border-radius: 4px;
+}
+
+.btn-cinza { --background: #455a64; }
+.btn-verde { --background: #2e7d32; }
+.btn-amarelo { --background: #f9a825; --color: #000; }
+
+.area-sair {
+  margin-top: 20px;
+  a {
+    color: #4f7df3;
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 14px;
+  }
+}
+

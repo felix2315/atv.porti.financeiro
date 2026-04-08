@@ -1,0 +1,19 @@
+<ion-content>
+  <div class="login-container">
+    <div class="card">
+      <div class="titulo-header">
+        <h2>Menu</h2>
+      </div>
+      <div class="conteudo">
+        <h3 class="acesso-titulo">Menu Financeiro</h3>
+        <p class="sub">Bem-vindo ao menu financeiro!</p>
+        <p class="desc">escolha uma opção abaixo para continuar:</p>
+        <ion-button expand="block" class="btn-menu btn-cinza" (click)="irParaCadastro()"> CADASTRO (CLIENTE/FORNECEDOR)</ion-button>
+        <ion-button expand="block" class="btn-menu btn-verde" (click)="irParaReceber()">CONTAS A RECEBER</ion-button>
+        <ion-button expand="block" class="btn-menu btn-amarelo" (click)="irParaPagar()">CONTAS A PAGAR</ion-button>
+        <div class="area-sair"><a (click)="voltar()">SAIR</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

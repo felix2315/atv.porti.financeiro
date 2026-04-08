@@ -1,0 +1,84 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: linear-gradient(145deg, #0a192f, #101f3f); 
+  color: #f0f7ff;
+}
+ion-content {
+  --background: transparent;
+  --padding-top: 10px;
+}
+.login-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  .card {
+    width: 90%;
+    max-width: 380px;
+    background-color: #19304b;
+    border-radius: 18px 18px 0 0;
+    .titulo-header {
+      padding: 20px;
+      text-align: center;
+      h2 { margin: 0; font-size: 1.1rem; font-weight: 700; color: #fff; }
+    }
+  }
+}
+.conteudo {
+  width: 90%;
+  max-width: 380px;
+  margin: 0 auto;
+  padding: 20px;
+  background: #102a49;
+  border-radius: 0 0 18px 18px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.3);
+
+  .acesso-titulo, .titulo-lista {
+    color: #a5b4fc;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 15px;
+  }
+
+  ion-item {
+    --background: rgba(255, 255, 255, 0.05);
+    --border-radius: 10px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+
+    ion-label { color: #a5b4fc !important; font-size: 0.8rem; }
+  }
+  ion-datetime-button {
+    --background: rgba(255, 255, 255, 0.1);
+    --color: #fff;
+    border-radius: 8px;
+    margin: 5px 0;
+  }
+
+  .botão-salvar {
+    --background: #5b6bff;
+    --border-radius: 10px;
+    margin-top: 15px;
+    font-weight: bold;
+  }
+}
+
+.lista-Pagar {
+  margin-top: 25px;
+  .card-item {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    p { margin: 2px 0; font-size: 0.8rem; color: #ccd6f6; 
+      strong { color: #4facfe; }
+    }
+  }
+}

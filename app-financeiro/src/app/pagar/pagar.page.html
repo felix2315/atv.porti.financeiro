@@ -1,0 +1,53 @@
+<ion-content>
+  <div class="login-container">
+    <div class="card">
+      <div class="titulo-header">
+        <h2>Contas a Pagar</h2>
+      </div>
+    </div>
+  </div>
+
+  <div class="conteudo">
+    <h3 class="acesso-titulo">Novas Contas a Pagar</h3>
+
+    <ion-item>
+      <ion-label position="floating">FORNECEDOR</ion-label>
+      <ion-input placeholder="Digite o nome do fornecedor" [(ngModel)]="fornecedor"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">VENCIMENTO</ion-label>
+      <ion-input type="date" [(ngModel)]="dataVencimento"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">PAGAMENTO</ion-label>
+      <ion-input type="date" [(ngModel)]="dataPagamento"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">VALOR</ion-label>
+      <ion-input type="number" placeholder="Digite o valor" [(ngModel)]="valor"></ion-input>
+    </ion-item>
+
+    <ion-button class="botão-salvar" expand="block" (click)="salvar()">
+      <ion-label>Salvar Conta</ion-label>
+    </ion-button>
+
+    <div class="lista-Pagar" *ngIf="listapagar.length > 0">
+      <h3 class="titulo-lista">Listagem de Contas a Pagar</h3>
+      <div class="card-item" *ngFor="let item of listapagar; let i = index">
+        <div class="info">
+          <p class="fornecedor-texto"><strong>Fornecedor:</strong> {{ item.fornecedor }}</p>
+          <p class="vencimento-texto"><strong>Vencimento:</strong> {{ item.dataVencimento | date: 'dd/MM/yyyy' }}</p>
+          <p class="pagamento-texto"><strong>Pagamento:</strong> {{ item.dataPagamento | date: 'dd/MM/yyyy' }}</p>
+          <p class="valor-texto"><strong>Valor:</strong> R$ {{ item.valor | number:'1.2-2' }}</p>
+        </div>
+        <ion-button fill="clear" color="danger" (click)="excluir(i)">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+  </div>
+</ion-content>
+
